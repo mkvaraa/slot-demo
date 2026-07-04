@@ -24,3 +24,48 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes reel-win-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 12px rgba(250, 204, 21, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 0 22px rgba(250, 204, 21, 0.65);
+  }
+}
+
+.reel-win-cell {
+  animation: reel-win-pulse 1.2s ease-in-out infinite;
+}
+
+.gamble-card-scene {
+  perspective: 1000px;
+}
+
+.gamble-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.4, 1);
+}
+
+.gamble-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.gamble-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.gamble-card-face-front {
+  transform: rotateY(180deg);
+}
